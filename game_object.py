@@ -17,7 +17,18 @@ class GameObject:
         self.body_color = body_color
 
     def draw_cell(self, position, color=None, draw_border=True):
-        pass
+        """Отрисовывает одну ячейку (квадрат) в заданной позиции."""
+        color = color or self.body_color
+
+        rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
+        pg.draw.rect(screen, color, rect)
+
+        if draw_border:
+            pg.draw.rect(screen, BORDER_COLOR, rect, 1)
+
 
     def draw(self):
-        pass
+        """Абстрактный метод отрисовки."""
+        raise NotImplementedError(
+            'Метод draw должен быть переопределен!'
+        )

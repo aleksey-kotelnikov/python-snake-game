@@ -13,6 +13,7 @@ class GameObject:
     """Базовый класс всех игровых объектов на поле."""
 
     def __init__(self, body_color=DEFAULT_COLOR):
+        """Инициализирует базовые параметры объекта."""
         self.position = SCREEN_CENTER
         self.body_color = body_color
 
@@ -25,7 +26,6 @@ class GameObject:
 
         if draw_border:
             pg.draw.rect(screen, BORDER_COLOR, rect, 1)
-
 
     def draw(self):
         """Абстрактный метод отрисовки."""

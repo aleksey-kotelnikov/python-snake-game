@@ -1,4 +1,5 @@
 from random import randint
+
 from game_object import GameObject
 from constants import (
     APPLE_COLOR, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT
@@ -10,7 +11,7 @@ class Apple(GameObject):
     
     def __init__(self, positions=None):
         """Инициализирует яблоко и задает ему случайную позицию."""
-        super().__init__()
+        super().__init__(body_color=APPLE_COLOR)
         self.randomize_position(positions)
 
     def draw(self):

@@ -1,3 +1,10 @@
+from game_object import GameObject
+from constants import (
+    SNAKE_COLOR, RIGHT, GRID_SIZE,
+    SCREEN_WIDTH, SCREEN_HEIGHT, BOARD_BACKGROUND_COLOR
+)
+
+
 class Snake(GameObject):
     def __init__(self):
         super().__init__()

@@ -6,12 +6,20 @@ from constants import (
 
 
 class Snake(GameObject):
+    """Класс змейки, управляемой игроком."""
+    
     def __init__(self):
-        super().__init__()
+        """Инициализирует змейку и сбрасывает ее в начальное состояние."""
+        super().__init__(body_color=SNAKE_COLOR)
         self.reset()
 
     def reset(self):
-        pass
+        """Сбрасывает змейку в центр."""
+        self.positions = [self.position]
+        self.length = 1
+        self.direction = RIGHT
+        self.next_direction = None
+        self.last = None
 
     def update_direction(self):
         pass

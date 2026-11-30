@@ -38,11 +38,22 @@ class Snake(GameObject):
 
         self.draw_cell(self.get_head_position())
 
-
     def get_head_position(self):
         """Возвращает координаты головы змейки."""
         return self.positions[0]
 
-
     def move(self):
-        pass
+        """Обновляет позицию змейки."""
+        head_x, head_y = self.positions[0]
+        delta_x, delta_y = self.direction
+        
+        new_x = (head_x + delta_x * GRID_SIZE) % SCREEN_WIDTH
+        new_y = (head_y + delta_y * GRID_SIZE) % SCREEN_HEIGHT
+        new_head = (new_x, new_y)
+        
+        self.positions.insert(0, new_head)
+        
+        if len(self.positions) > self.length:
+            self.last = self.positions.pop()
+        else:
+            self.last = None

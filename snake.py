@@ -22,13 +22,27 @@ class Snake(GameObject):
         self.last = None
 
     def update_direction(self):
-        pass
+        """Обновляет текущее направление движения на основе ввода."""
+        if self.next_direction:
+            self.direction = self.next_direction
+            self.next_direction = None
 
     def draw(self):
-        pass
+        """Отрисовывает змейку."""
+        if self.last:
+            self.draw_cell(
+                self.last,
+                BOARD_BACKGROUND_COLOR,
+                draw_border=False
+            )
+
+        self.draw_cell(self.get_head_position())
+
 
     def get_head_position(self):
-        pass
+        """Возвращает координаты головы змейки."""
+        return self.positions[0]
+
 
     def move(self):
         pass

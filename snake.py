@@ -36,7 +36,8 @@ class Snake(GameObject):
                 draw_border=False
             )
 
-        self.draw_cell(self.get_head_position())
+        for position in self.positions:
+            self.draw_cell(position)
 
     def get_head_position(self):
         """Возвращает координаты головы змейки."""

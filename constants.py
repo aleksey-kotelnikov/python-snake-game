@@ -23,3 +23,10 @@ DEFAULT_COLOR: tuple[int, int, int] = (255, 0, 255)
 
 # Скорость игры (кадров в секунду)
 SPEED: int = 20
+
+# Цвет текста score
+TEXT_COLOR: tuple[int, int, int] = (255, 255, 255)
+# Размер шрифта
+FONT_SIZE: int = 24
+# Имя файла для рекорда
+HIGHSSCORE_FILE: str = "highscore.txt"

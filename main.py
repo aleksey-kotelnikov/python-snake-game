@@ -1,12 +1,26 @@
 import pygame as pg
 
 from constants import (
-    SPEED, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT, RIGHT
+    SPEED, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT, RIGHT,
+    TEXT_COLOR, FONT_SIZE, HIGHSSCORE_FILE
 )
 from setup import screen, clock
 from snake import Snake
 from apple import Apple
 
+
+def load_highscore():
+    """Загружает рекорд из файла. Если файла нет — возвращает 0."""
+    try:
+        with open(HIGHSSCORE_FILE, "r") as f:
+            return int(f.read().strip())
+    except (FileNotFoundError, ValueError):
+        return 0
+
+def save_highscore(score):
+    """Сохраняет рекорд в файл."""
+    with open(HIGHSSCORE_FILE, "w") as f:
+        f.write(str(score))
 
 def handle_keys(game_object):
     """Обрабатывает нажатия клавиш для управления змейкой."""
@@ -30,6 +44,10 @@ def main():
     snake = Snake()
     apple = Apple(snake.positions)
     
+    score = 0
+    highscore = load_highscore()
+    font = pg.font.Font(None, FONT_SIZE)
+    
     screen.fill(BOARD_BACKGROUND_COLOR)
 
     while True:
@@ -42,11 +60,22 @@ def main():
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position(snake.positions)
+            score += 1
         elif snake.get_head_position() in snake.positions[1:]:
             snake.reset()
+            
+            if score > highscore:
+                highscore = score
+                save_highscore(highscore)
+            score = 0
 
         apple.draw()
         snake.draw()
+
+        score_text = font.render(f"Score: {score}", True, TEXT_COLOR)
+        highscore_text = font.render(f"Highscore: {highscore}", True, TEXT_COLOR)
+        screen.blit(score_text, (10, 10))
+        screen.blit(highscore_text, (10, 40))
 
         pg.display.update()
 

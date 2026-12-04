@@ -47,11 +47,12 @@ def main():
     score = 0
     highscore = load_highscore()
     font = pg.font.Font(None, FONT_SIZE)
+    current_speed = SPEED
     
     screen.fill(BOARD_BACKGROUND_COLOR)
 
     while True:
-        clock.tick(SPEED)
+        clock.tick(current_speed)
         screen.fill(BOARD_BACKGROUND_COLOR)
         handle_keys(snake)
         snake.update_direction()
@@ -61,6 +62,7 @@ def main():
             snake.length += 1
             apple.randomize_position(snake.positions)
             score += 1
+            current_speed = min(current_speed + 1, 40)
         elif snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             
@@ -68,6 +70,7 @@ def main():
                 highscore = score
                 save_highscore(highscore)
             score = 0
+            current_speed = SPEED
 
         apple.draw()
         snake.draw()

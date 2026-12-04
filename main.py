@@ -2,7 +2,8 @@ import pygame as pg
 
 from constants import (
     SPEED, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT, RIGHT,
-    TEXT_COLOR, FONT_SIZE, HIGHSSCORE_FILE
+    TEXT_COLOR, FONT_SIZE, HIGHSSCORE_FILE,
+    SCREEN_WIDTH, SCREEN_HEIGHT
 )
 from setup import screen, clock
 from snake import Snake
@@ -63,9 +64,35 @@ def main():
             apple.randomize_position(snake.positions)
             score += 1
             current_speed = min(current_speed + 1, 40)
+
         elif snake.get_head_position() in snake.positions[1:]:
-            snake.reset()
+            overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
+            overlay.fill((0, 0, 0, 180))
+            screen.blit(overlay, (0, 0))
+
+            game_over_font = pg.font.Font(None, 72)
             
+            text_str = "💀 GAME OVER 💀"
+            
+            shadow_surf = game_over_font.render(text_str, True, (0, 0, 0))
+            shadow_rect = shadow_surf.get_rect(center=(SCREEN_WIDTH // 2 + 4, SCREEN_HEIGHT // 2 - 30 + 4))
+            screen.blit(shadow_surf, shadow_rect)
+            
+            text_surf = game_over_font.render(text_str, True, (255, 50, 50))
+            text_rect = text_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 30))
+            screen.blit(text_surf, text_rect)
+
+            score_str = f"Your Score: {score}"
+            score_surf = game_over_font.render(score_str, True, (255, 255, 255))
+            score_rect = score_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 40))
+            screen.blit(score_surf, score_rect)
+
+            pg.display.update()
+            pg.time.wait(2000)
+            
+            screen.fill(BOARD_BACKGROUND_COLOR)
+            
+            snake.reset()
             if score > highscore:
                 highscore = score
                 save_highscore(highscore)

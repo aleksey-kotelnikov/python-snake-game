@@ -20,6 +20,7 @@ BORDER_COLOR: tuple[int, int, int] = (93, 216, 228)
 APPLE_COLOR: tuple[int, int, int] = (255, 0, 0)
 SNAKE_COLOR: tuple[int, int, int] = (0, 255, 0)
 DEFAULT_COLOR: tuple[int, int, int] = (255, 0, 255)
+STONE_COLOR: tuple[int, int, int] = (128, 128, 128)
 
 # Скорость игры (кадров в секунду)
 SPEED: int = 20

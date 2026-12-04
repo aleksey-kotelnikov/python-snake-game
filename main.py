@@ -8,6 +8,7 @@ from constants import (
 from setup import screen, clock
 from snake import Snake
 from apple import Apple
+from stone import Stone
 
 
 def load_highscore():
@@ -101,7 +102,8 @@ def main():
     show_start_screen()
     
     snake = Snake()
-    apple = Apple(snake.positions)
+    stones = [Stone(snake.positions) for _ in range(5)]
+    apple = Apple(snake.positions + [stone.position for stone in stones])
     
     score = 0
     highscore = load_highscore()
@@ -117,13 +119,16 @@ def main():
         snake.update_direction()
         snake.move()
 
-        if snake.get_head_position() == apple.position:
+        head_pos = snake.get_head_position()
+
+        if head_pos == apple.position:
             snake.length += 1
-            apple.randomize_position(snake.positions)
+            occupied_positions = snake.positions + [stone.position for stone in stones]
+            apple.randomize_position(occupied_positions)
             score += 1
             current_speed = min(current_speed + 1, 40)
 
-        elif snake.get_head_position() in snake.positions[1:]:
+        elif head_pos in [stone.position for stone in stones] or head_pos in snake.positions[1:]:
             overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
             overlay.fill((0, 0, 0, 180))
             screen.blit(overlay, (0, 0))
@@ -151,11 +156,18 @@ def main():
             screen.fill(BOARD_BACKGROUND_COLOR)
             
             snake.reset()
+            
+            stones = [Stone(snake.positions) for _ in range(5)]
+            apple.randomize_position(snake.positions + [stone.position for stone in stones])
+            
             if score > highscore:
                 highscore = score
                 save_highscore(highscore)
             score = 0
             current_speed = SPEED
+
+        for stone in stones:
+            stone.draw()
 
         apple.draw()
         snake.draw()

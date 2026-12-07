@@ -7,15 +7,14 @@ from setup import screen
 
 
 class Apple(GameObject):
-    """Класс яблока, которое собирает змейка."""
     
     def __init__(self, positions=None):
-        """Инициализирует яблоко и задает ему случайную позицию."""
         super().__init__(body_color=APPLE_COLOR)
         
         try:
             self.image = pg.image.load('images/apple.png').convert_alpha()
-            self.image = pg.transform.scale(self.image, (GRID_SIZE, GRID_SIZE))
+            new_size = GRID_SIZE + 4
+            self.image = pg.transform.scale(self.image, (new_size, new_size))
         except FileNotFoundError:
             self.image = pg.Surface((GRID_SIZE, GRID_SIZE))
             self.image.fill(APPLE_COLOR)
@@ -23,11 +22,11 @@ class Apple(GameObject):
         self.randomize_position(positions)
 
     def draw(self):
-        """Отрисовывает яблоко на игровом поле."""
-        screen.blit(self.image, self.position)
+        x, y = self.position
+        rect = self.image.get_rect(center=(x + GRID_SIZE // 2, y + GRID_SIZE // 2))
+        screen.blit(self.image, rect)
 
     def randomize_position(self, positions=None):
-        """Устанавливает случайную позицию, избегая занятых клеток."""
         if positions is None:
             positions = [self.position]
 

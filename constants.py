@@ -1,8 +1,8 @@
 """Константы игры «Змейка»: размеры, цвета, направления, скорость."""
 
 # Размеры экрана и сетки
-SCREEN_WIDTH: int = 640
-SCREEN_HEIGHT: int = 480
+SCREEN_WIDTH: int = 960
+SCREEN_HEIGHT: int = 720
 GRID_SIZE: int = 20
 GRID_WIDTH: int = SCREEN_WIDTH // GRID_SIZE
 GRID_HEIGHT: int = SCREEN_HEIGHT // GRID_SIZE
@@ -23,7 +23,7 @@ DEFAULT_COLOR: tuple[int, int, int] = (255, 0, 255)
 STONE_COLOR: tuple[int, int, int] = (128, 128, 128)
 
 # Скорость игры (кадров в секунду)
-SPEED: int = 20
+SPEED: int = 25
 
 # Цвет текста score
 TEXT_COLOR: tuple[int, int, int] = (255, 255, 255)

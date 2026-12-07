@@ -1,9 +1,9 @@
 from random import randint
+import pygame as pg
 
 from game_object import GameObject
-from constants import (
-    APPLE_COLOR, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT
-)
+from constants import APPLE_COLOR, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT
+from setup import screen
 
 
 class Apple(GameObject):
@@ -12,11 +12,19 @@ class Apple(GameObject):
     def __init__(self, positions=None):
         """Инициализирует яблоко и задает ему случайную позицию."""
         super().__init__(body_color=APPLE_COLOR)
+        
+        try:
+            self.image = pg.image.load('images/apple.png').convert_alpha()
+            self.image = pg.transform.scale(self.image, (GRID_SIZE, GRID_SIZE))
+        except FileNotFoundError:
+            self.image = pg.Surface((GRID_SIZE, GRID_SIZE))
+            self.image.fill(APPLE_COLOR)
+
         self.randomize_position(positions)
 
     def draw(self):
         """Отрисовывает яблоко на игровом поле."""
-        self.draw_cell(self.position)
+        screen.blit(self.image, self.position)
 
     def randomize_position(self, positions=None):
         """Устанавливает случайную позицию, избегая занятых клеток."""

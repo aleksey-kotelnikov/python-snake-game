@@ -2,7 +2,7 @@ import pygame as pg
 
 from constants import (
     SPEED, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT, RIGHT,
-    TEXT_COLOR, FONT_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT
+    TEXT_COLOR, FONT_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE
 )
 from setup import screen, clock
 from snake import Snake
@@ -12,13 +12,25 @@ from ui import show_start_screen, show_game_over, show_pause_screen
 from utils import load_highscore, save_highscore
 
 
+def get_forbidden_positions(snake, stones):
+    forbidden = list(snake.positions)
+    for stone in stones:
+        sx, sy = stone.position
+        forbidden.append((sx, sy))
+        
+        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            nx = (sx + dx * GRID_SIZE) % SCREEN_WIDTH
+            ny = (sy + dy * GRID_SIZE) % SCREEN_HEIGHT
+            forbidden.append((nx, ny))
+    return forbidden
+
+
 def main():
-    """Основная функция игры, запускающая игровой цикл."""
     show_start_screen()
     
     snake = Snake()
-    stones = [Stone(snake.positions) for _ in range(5)]
-    apple = Apple(snake.positions + [stone.position for stone in stones])
+    stones = [Stone(snake.positions) for _ in range(2)]
+    apple = Apple(get_forbidden_positions(snake, stones))
     
     score = 0
     highscore = load_highscore()
@@ -63,8 +75,7 @@ def main():
 
         if head_pos == apple.position:
             snake.length += 1
-            occupied_positions = snake.positions + [stone.position for stone in stones]
-            apple.randomize_position(occupied_positions)
+            apple.randomize_position(get_forbidden_positions(snake, stones))
             score += 1
             current_speed = min(current_speed + 1, 40)
 
@@ -74,8 +85,8 @@ def main():
             screen.fill(BOARD_BACKGROUND_COLOR)
             snake.reset()
             
-            stones = [Stone(snake.positions) for _ in range(5)]
-            apple.randomize_position(snake.positions + [stone.position for stone in stones])
+            stones = [Stone(snake.positions) for _ in range(2)]
+            apple.randomize_position(get_forbidden_positions(snake, stones))
             
             if score > highscore:
                 highscore = score

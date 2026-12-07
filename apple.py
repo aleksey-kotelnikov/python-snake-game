@@ -13,7 +13,7 @@ class Apple(GameObject):
         
         try:
             self.image = pg.image.load('images/apple.png').convert_alpha()
-            new_size = GRID_SIZE + 4
+            new_size = GRID_SIZE + 25
             self.image = pg.transform.scale(self.image, (new_size, new_size))
         except FileNotFoundError:
             self.image = pg.Surface((GRID_SIZE, GRID_SIZE))

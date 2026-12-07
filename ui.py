@@ -60,6 +60,20 @@ def show_start_screen():
                 if event.key == pg.K_SPACE:
                     return
 
+def show_pause_screen():
+    """Отображает экран паузы поверх игры."""
+    pause_font = pg.font.SysFont('arial', 60, bold=True)
+    
+    overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
+    overlay.fill((0, 0, 0, 150))
+    screen.blit(overlay, (0, 0))
+    
+    text = pause_font.render("PAUSED", True, (255, 255, 255))
+    text_rect = text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
+    screen.blit(text, text_rect)
+    
+    pg.display.update()
+
 def show_game_over(score):
     """Отображает экран смерти и делает паузу на 2 секунды."""
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)

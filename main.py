@@ -8,25 +8,8 @@ from setup import screen, clock
 from snake import Snake
 from apple import Apple
 from stone import Stone
-from ui import show_start_screen, show_game_over
+from ui import show_start_screen, show_game_over, show_pause_screen
 from utils import load_highscore, save_highscore
-
-
-def handle_keys(game_object):
-    """Обрабатывает нажатия клавиш для управления змейкой."""
-    for event in pg.event.get():
-        if event.type == pg.QUIT:
-            pg.quit()
-            raise SystemExit
-        if event.type == pg.KEYDOWN:
-            if event.key == pg.K_UP and game_object.direction != DOWN:
-                game_object.next_direction = UP
-            elif event.key == pg.K_DOWN and game_object.direction != UP:
-                game_object.next_direction = DOWN
-            elif event.key == pg.K_LEFT and game_object.direction != RIGHT:
-                game_object.next_direction = LEFT
-            elif event.key == pg.K_RIGHT and game_object.direction != LEFT:
-                game_object.next_direction = RIGHT
 
 
 def main():
@@ -42,12 +25,37 @@ def main():
     font = pg.font.Font(None, FONT_SIZE)
     current_speed = SPEED
     
+    is_paused = False
+    
     screen.fill(BOARD_BACKGROUND_COLOR)
 
     while True:
         clock.tick(current_speed)
+        
+        for event in pg.event.get():
+            if event.type == pg.QUIT:
+                pg.quit()
+                raise SystemExit
+                
+            if event.type == pg.KEYDOWN:
+                if event.key == pg.K_SPACE:
+                    is_paused = not is_paused
+                
+                if not is_paused:
+                    if event.key == pg.K_UP and snake.direction != DOWN:
+                        snake.next_direction = UP
+                    elif event.key == pg.K_DOWN and snake.direction != UP:
+                        snake.next_direction = DOWN
+                    elif event.key == pg.K_LEFT and snake.direction != RIGHT:
+                        snake.next_direction = LEFT
+                    elif event.key == pg.K_RIGHT and snake.direction != LEFT:
+                        snake.next_direction = RIGHT
+
+        if is_paused:
+            show_pause_screen()
+            continue
+            
         screen.fill(BOARD_BACKGROUND_COLOR)
-        handle_keys(snake)
         snake.update_direction()
         snake.move()
 
@@ -74,6 +82,7 @@ def main():
                 save_highscore(highscore)
             score = 0
             current_speed = SPEED
+            is_paused = False
 
         for stone in stones:
             stone.draw()
@@ -84,6 +93,7 @@ def main():
         score_text = font.render(f"Score: {score}", True, TEXT_COLOR)
         highscore_text = font.render(f"Highscore: {highscore}", True, TEXT_COLOR)
         speed_text = font.render(f"Speed: {current_speed}", True, (255, 100, 100))
+        
         screen.blit(score_text, (10, 10))
         screen.blit(highscore_text, (10, 40))
         screen.blit(speed_text, (10, 70))

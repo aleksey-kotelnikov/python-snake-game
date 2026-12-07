@@ -83,8 +83,10 @@ def main():
 
         score_text = font.render(f"Score: {score}", True, TEXT_COLOR)
         highscore_text = font.render(f"Highscore: {highscore}", True, TEXT_COLOR)
+        speed_text = font.render(f"Speed: {current_speed}", True, (255, 100, 100))
         screen.blit(score_text, (10, 10))
         screen.blit(highscore_text, (10, 40))
+        screen.blit(speed_text, (10, 70))
 
         pg.display.update()
 

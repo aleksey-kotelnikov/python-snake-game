@@ -5,11 +5,12 @@ from constants import (
     GRID_SIZE, TEXT_COLOR
 )
 
+
 def show_start_screen():
     """Отображает анимированное меню и ждет нажатия Пробела."""
-    title_font = pg.font.SysFont('arial', 80, bold=True)
-    text_font = pg.font.SysFont('arial', 24)
-    blink_font = pg.font.SysFont('arial', 36, bold=True)
+    title_font = pg.font.SysFont('arial', 110, bold=True)
+    text_font = pg.font.SysFont('arial', 32)
+    blink_font = pg.font.SysFont('arial', 48, bold=True)
     
     blink_timer = 0
     show_blink = True
@@ -28,19 +29,20 @@ def show_start_screen():
         pg.draw.rect(screen, (0, 150, 0), (SCREEN_WIDTH // 2 - 60, SCREEN_HEIGHT - 80, GRID_SIZE, GRID_SIZE))
 
         title_text = "SNAKE GAME"
+        
         title_shadow = title_font.render(title_text, True, (0, 100, 0))
-        screen.blit(title_shadow, title_shadow.get_rect(center=(SCREEN_WIDTH // 2 + 4, SCREEN_HEIGHT // 4 + 4)))
+        screen.blit(title_shadow, title_shadow.get_rect(center=(SCREEN_WIDTH // 2 + 5, SCREEN_HEIGHT // 4 + 5)))
         
         title = title_font.render(title_text, True, (0, 255, 0))
         screen.blit(title, title.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 4)))
         
         inst1 = text_font.render("Use ARROW KEYS to move", True, (200, 200, 200))
         inst2 = text_font.render("Eat apples to grow and speed up", True, (200, 200, 200))
-        inst3 = text_font.render("Don't hit yourself!", True, (200, 200, 200))
+        inst3 = text_font.render("Don't hit yourself or stones!", True, (200, 200, 200))
         
-        screen.blit(inst1, inst1.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 30)))
+        screen.blit(inst1, inst1.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 40)))
         screen.blit(inst2, inst2.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 10)))
-        screen.blit(inst3, inst3.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 50)))
+        screen.blit(inst3, inst3.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60)))
         
         if pg.time.get_ticks() - blink_timer > 500:
             show_blink = not show_blink
@@ -60,9 +62,36 @@ def show_start_screen():
                 if event.key == pg.K_SPACE:
                     return
 
+
+def show_game_over(score):
+    """Отображает экран смерти и делает паузу на 2 секунды."""
+    overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
+    overlay.fill((0, 0, 0, 180))
+    screen.blit(overlay, (0, 0))
+
+    game_over_font = pg.font.Font(None, 100)
+    text_str = "💀 GAME OVER 💀"
+    
+    shadow_surf = game_over_font.render(text_str, True, (0, 0, 0))
+    shadow_rect = shadow_surf.get_rect(center=(SCREEN_WIDTH // 2 + 5, SCREEN_HEIGHT // 2 - 40 + 5))
+    screen.blit(shadow_surf, shadow_rect)
+    
+    text_surf = game_over_font.render(text_str, True, (255, 50, 50))
+    text_rect = text_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 40))
+    screen.blit(text_surf, text_rect)
+
+    score_str = f"Your Score: {score}"
+    score_surf = game_over_font.render(score_str, True, (255, 255, 255))
+    score_rect = score_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60))
+    screen.blit(score_surf, score_rect)
+
+    pg.display.update()
+    pg.time.wait(2000)
+
+
 def show_pause_screen():
     """Отображает экран паузы поверх игры."""
-    pause_font = pg.font.SysFont('arial', 60, bold=True)
+    pause_font = pg.font.SysFont('arial', 80, bold=True)
     
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
     overlay.fill((0, 0, 0, 150))
@@ -73,28 +102,3 @@ def show_pause_screen():
     screen.blit(text, text_rect)
     
     pg.display.update()
-
-def show_game_over(score):
-    """Отображает экран смерти и делает паузу на 2 секунды."""
-    overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
-    overlay.fill((0, 0, 0, 180))
-    screen.blit(overlay, (0, 0))
-
-    game_over_font = pg.font.Font(None, 72)
-    text_str = "💀 GAME OVER 💀"
-    
-    shadow_surf = game_over_font.render(text_str, True, (0, 0, 0))
-    shadow_rect = shadow_surf.get_rect(center=(SCREEN_WIDTH // 2 + 4, SCREEN_HEIGHT // 2 - 30 + 4))
-    screen.blit(shadow_surf, shadow_rect)
-    
-    text_surf = game_over_font.render(text_str, True, (255, 50, 50))
-    text_rect = text_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 30))
-    screen.blit(text_surf, text_rect)
-
-    score_str = f"Your Score: {score}"
-    score_surf = game_over_font.render(score_str, True, (255, 255, 255))
-    score_rect = score_surf.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 40))
-    screen.blit(score_surf, score_rect)
-
-    pg.display.update()
-    pg.time.wait(2000)

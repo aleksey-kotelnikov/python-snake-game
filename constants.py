@@ -31,3 +31,8 @@ TEXT_COLOR: tuple[int, int, int] = (255, 255, 255)
 FONT_SIZE: int = 24
 # Имя файла для рекорда
 HIGHSSCORE_FILE: str = "highscore.txt"
+
+# Настройки сложности (Количество камней, Максимальная скорость)
+DIFFICULTY_EASY = {"stones": 0, "max_speed": 25}
+DIFFICULTY_NORMAL = {"stones": 2, "max_speed": 35}
+DIFFICULTY_HARD = {"stones": 5, "max_speed": 50}

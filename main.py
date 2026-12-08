@@ -41,6 +41,9 @@ def main():
     max_speed = settings["max_speed"]
     
     snake = Snake()
+    snake.move()
+    snake.move()
+    
     stones = [Stone(snake.positions) for _ in range(num_stones)]
     apple = Apple(get_forbidden_positions(snake, stones))
     particles = ParticleSystem()
@@ -100,6 +103,8 @@ def main():
             
             screen.fill(BOARD_BACKGROUND_COLOR)
             snake.reset()
+            snake.move()
+            snake.move()
             particles.particles.clear()
             
             stones = [Stone(snake.positions) for _ in range(num_stones)]

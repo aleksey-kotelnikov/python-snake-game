@@ -8,7 +8,7 @@ from setup import screen, clock
 from snake import Snake
 from apple import Apple
 from stone import Stone
-from ui import show_start_screen, show_game_over, show_pause_screen
+from ui import show_start_screen, show_game_over, show_pause_screen, shake_screen
 from utils import load_highscore, save_highscore
 from particles import ParticleSystem
 
@@ -84,6 +84,7 @@ def main():
             current_speed = min(current_speed + 1, 40)
 
         elif head_pos in [stone.position for stone in stones] or head_pos in snake.positions[1:]:
+            shake_screen()
             show_game_over(score)
             
             screen.fill(BOARD_BACKGROUND_COLOR)

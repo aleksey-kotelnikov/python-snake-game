@@ -1,4 +1,5 @@
 import pygame as pg
+import random
 from setup import screen
 from constants import (
     BOARD_BACKGROUND_COLOR, SCREEN_WIDTH, SCREEN_HEIGHT,
@@ -7,7 +8,6 @@ from constants import (
 
 
 def show_start_screen():
-    """Отображает анимированное меню и ждет нажатия Пробела."""
     title_font = pg.font.SysFont('arial', 110, bold=True)
     text_font = pg.font.SysFont('arial', 32)
     blink_font = pg.font.SysFont('arial', 48, bold=True)
@@ -64,7 +64,6 @@ def show_start_screen():
 
 
 def show_game_over(score):
-    """Отображает экран смерти и делает паузу на 2 секунды."""
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
     overlay.fill((0, 0, 0, 180))
     screen.blit(overlay, (0, 0))
@@ -90,7 +89,6 @@ def show_game_over(score):
 
 
 def show_pause_screen():
-    """Отображает экран паузы поверх игры."""
     pause_font = pg.font.SysFont('arial', 80, bold=True)
     
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
@@ -102,3 +100,16 @@ def show_pause_screen():
     screen.blit(text, text_rect)
     
     pg.display.update()
+
+
+def shake_screen(intensity=10, duration=15):
+    for _ in range(duration):
+        dx = random.randint(-intensity, intensity)
+        dy = random.randint(-intensity, intensity)
+        
+        snapshot = screen.copy()
+        screen.fill((0, 0, 0))
+        screen.blit(snapshot, (dx, dy))
+        
+        pg.display.update()
+        pg.time.wait(20)

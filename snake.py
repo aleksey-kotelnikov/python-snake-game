@@ -1,50 +1,82 @@
+import pygame as pg
 from game_object import GameObject
 from constants import (
     SNAKE_COLOR, RIGHT, GRID_SIZE,
-    SCREEN_WIDTH, SCREEN_HEIGHT, BOARD_BACKGROUND_COLOR
+    SCREEN_WIDTH, SCREEN_HEIGHT, BOARD_BACKGROUND_COLOR,
+    UP, DOWN, LEFT
 )
+from setup import screen
 
 
 class Snake(GameObject):
-    """Класс змейки, управляемой игроком."""
-    
     def __init__(self):
-        """Инициализирует змейку и сбрасывает ее в начальное состояние."""
         super().__init__(body_color=SNAKE_COLOR)
+        
+        try:
+            self.head_img = pg.transform.scale(pg.image.load('images/snake_head.png'), (GRID_SIZE, GRID_SIZE))
+            self.body_img = pg.transform.scale(pg.image.load('images/snake_body.png'), (GRID_SIZE, GRID_SIZE))
+            self.tail_img = pg.transform.scale(pg.image.load('images/snake_tail.png'), (GRID_SIZE, GRID_SIZE))
+        except FileNotFoundError:
+            self.head_img = pg.Surface((GRID_SIZE, GRID_SIZE))
+            self.head_img.fill(SNAKE_COLOR)
+            self.body_img = self.head_img.copy()
+            self.tail_img = self.head_img.copy()
+
         self.reset()
 
     def reset(self):
-        """Сбрасывает змейку в центр."""
         self.positions = [self.position]
-        self.length = 1
+        self.length = 3
         self.direction = RIGHT
         self.next_direction = None
         self.last = None
 
     def update_direction(self):
-        """Обновляет текущее направление движения на основе ввода."""
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
 
     def draw(self):
-        """Отрисовывает змейку."""
         if self.last:
-            self.draw_cell(
-                self.last,
-                BOARD_BACKGROUND_COLOR,
-                draw_border=False
-            )
+            self.draw_cell(self.last, BOARD_BACKGROUND_COLOR, draw_border=False)
 
-        for position in self.positions:
-            self.draw_cell(position)
+        for i, pos in enumerate(self.positions):
+            img = self.body_img
+            
+            if i == 0:
+                img = self.head_img
+                img = pg.transform.rotate(img, self._get_angle(self.direction))
+            elif i == len(self.positions) - 1 and self.length > 1:
+                img = self.tail_img
+                prev_pos = self.positions[i - 1]
+                dx = prev_pos[0] - pos[0]
+                dy = prev_pos[1] - pos[1]
+                tail_dir = (dx // GRID_SIZE, dy // GRID_SIZE)
+                img = pg.transform.rotate(img, self._get_angle(tail_dir))
+            else:
+                prev_pos = self.positions[i - 1]
+                dx = prev_pos[0] - pos[0]
+                dy = prev_pos[1] - pos[1]
+                if dx != 0:
+                    img = pg.transform.rotate(self.body_img, 0)
+                else:
+                    img = pg.transform.rotate(self.body_img, 90)
+
+            x, y = pos
+            rect = img.get_rect(center=(x + GRID_SIZE // 2, y + GRID_SIZE // 2))
+            screen.blit(img, rect)
+
+    def _get_angle(self, direction):
+        if direction == RIGHT: return 0
+        if direction == LEFT: return 180
+        if direction == UP: return 90
+        if direction == DOWN: return 270
+        return 0
 
     def get_head_position(self):
-        """Возвращает координаты головы змейки."""
         return self.positions[0]
 
     def move(self):
-        """Обновляет позицию змейки."""
         head_x, head_y = self.positions[0]
         delta_x, delta_y = self.direction
         

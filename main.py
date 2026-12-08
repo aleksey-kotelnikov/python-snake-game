@@ -10,6 +10,7 @@ from apple import Apple
 from stone import Stone
 from ui import show_start_screen, show_game_over, show_pause_screen
 from utils import load_highscore, save_highscore
+from particles import ParticleSystem
 
 
 def get_forbidden_positions(snake, stones):
@@ -31,6 +32,7 @@ def main():
     snake = Snake()
     stones = [Stone(snake.positions) for _ in range(2)]
     apple = Apple(get_forbidden_positions(snake, stones))
+    particles = ParticleSystem()
     
     score = 0
     highscore = load_highscore()
@@ -74,6 +76,8 @@ def main():
         head_pos = snake.get_head_position()
 
         if head_pos == apple.position:
+            particles.emit(apple.position[0], apple.position[1], color=(255, 50, 50))
+            
             snake.length += 1
             apple.randomize_position(get_forbidden_positions(snake, stones))
             score += 1
@@ -84,6 +88,7 @@ def main():
             
             screen.fill(BOARD_BACKGROUND_COLOR)
             snake.reset()
+            particles.particles.clear()
             
             stones = [Stone(snake.positions) for _ in range(2)]
             apple.randomize_position(get_forbidden_positions(snake, stones))
@@ -100,6 +105,7 @@ def main():
 
         apple.draw()
         snake.draw()
+        particles.update_and_draw(screen)
 
         score_text = font.render(f"Score: {score}", True, TEXT_COLOR)
         highscore_text = font.render(f"Highscore: {highscore}", True, TEXT_COLOR)

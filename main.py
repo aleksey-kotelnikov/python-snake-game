@@ -2,7 +2,8 @@ import pygame as pg
 
 from constants import (
     SPEED, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT, RIGHT,
-    TEXT_COLOR, FONT_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE
+    TEXT_COLOR, FONT_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE,
+    DIFFICULTY_EASY, DIFFICULTY_NORMAL, DIFFICULTY_HARD
 )
 from setup import screen, clock
 from snake import Snake
@@ -27,10 +28,20 @@ def get_forbidden_positions(snake, stones):
 
 
 def main():
-    show_start_screen()
+    difficulty = show_start_screen()
+    
+    if difficulty == "easy":
+        settings = DIFFICULTY_EASY
+    elif difficulty == "hard":
+        settings = DIFFICULTY_HARD
+    else:
+        settings = DIFFICULTY_NORMAL
+        
+    num_stones = settings["stones"]
+    max_speed = settings["max_speed"]
     
     snake = Snake()
-    stones = [Stone(snake.positions) for _ in range(2)]
+    stones = [Stone(snake.positions) for _ in range(num_stones)]
     apple = Apple(get_forbidden_positions(snake, stones))
     particles = ParticleSystem()
     
@@ -81,7 +92,7 @@ def main():
             snake.length += 1
             apple.randomize_position(get_forbidden_positions(snake, stones))
             score += 1
-            current_speed = min(current_speed + 1, 40)
+            current_speed = min(current_speed + 1, max_speed)
 
         elif head_pos in [stone.position for stone in stones] or head_pos in snake.positions[1:]:
             shake_screen()
@@ -91,7 +102,7 @@ def main():
             snake.reset()
             particles.particles.clear()
             
-            stones = [Stone(snake.positions) for _ in range(2)]
+            stones = [Stone(snake.positions) for _ in range(num_stones)]
             apple.randomize_position(get_forbidden_positions(snake, stones))
             
             if score > highscore:

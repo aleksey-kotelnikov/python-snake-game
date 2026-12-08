@@ -8,9 +8,10 @@ from constants import (
 
 
 def show_start_screen():
-    title_font = pg.font.SysFont('arial', 110, bold=True)
-    text_font = pg.font.SysFont('arial', 32)
-    blink_font = pg.font.SysFont('arial', 48, bold=True)
+    """Отображает меню и возвращает выбранный уровень сложности."""
+    title_font = pg.font.SysFont('arial', 100, bold=True)
+    text_font = pg.font.SysFont('arial', 30)
+    blink_font = pg.font.SysFont('arial', 40, bold=True)
     
     blink_timer = 0
     show_blink = True
@@ -23,34 +24,31 @@ def show_start_screen():
         for y in range(0, SCREEN_HEIGHT, GRID_SIZE):
             pg.draw.line(screen, (20, 20, 20), (0, y), (SCREEN_WIDTH, y))
             
-        pg.draw.rect(screen, (255, 0, 0), (SCREEN_WIDTH // 2 + 40, SCREEN_HEIGHT - 80, GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, (0, 255, 0), (SCREEN_WIDTH // 2 - 20, SCREEN_HEIGHT - 80, GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, (0, 200, 0), (SCREEN_WIDTH // 2 - 40, SCREEN_HEIGHT - 80, GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, (0, 150, 0), (SCREEN_WIDTH // 2 - 60, SCREEN_HEIGHT - 80, GRID_SIZE, GRID_SIZE))
-
         title_text = "SNAKE GAME"
-        
         title_shadow = title_font.render(title_text, True, (0, 100, 0))
-        screen.blit(title_shadow, title_shadow.get_rect(center=(SCREEN_WIDTH // 2 + 5, SCREEN_HEIGHT // 4 + 5)))
+        screen.blit(title_shadow, title_shadow.get_rect(center=(SCREEN_WIDTH // 2 + 5, SCREEN_HEIGHT // 5 + 5)))
         
         title = title_font.render(title_text, True, (0, 255, 0))
-        screen.blit(title, title.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 4)))
+        screen.blit(title, title.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 5)))
         
-        inst1 = text_font.render("Use ARROW KEYS to move", True, (200, 200, 200))
-        inst2 = text_font.render("Eat apples to grow and speed up", True, (200, 200, 200))
-        inst3 = text_font.render("Don't hit yourself or stones!", True, (200, 200, 200))
+        inst = text_font.render("Choose difficulty by pressing 1, 2 or 3", True, (200, 200, 200))
+        screen.blit(inst, inst.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 50)))
         
-        screen.blit(inst1, inst1.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 40)))
-        screen.blit(inst2, inst2.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 10)))
-        screen.blit(inst3, inst3.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60)))
+        easy = text_font.render("1 - EASY (No stones, slow)", True, (0, 255, 0))
+        normal = text_font.render("2 - NORMAL (2 stones)", True, (255, 255, 0))
+        hard = text_font.render("3 - HARD (5 stones, fast)", True, (255, 50, 50))
+        
+        screen.blit(easy, easy.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 20)))
+        screen.blit(normal, normal.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 70)))
+        screen.blit(hard, hard.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 120)))
         
         if pg.time.get_ticks() - blink_timer > 500:
             show_blink = not show_blink
             blink_timer = pg.time.get_ticks()
             
         if show_blink:
-            start_text = blink_font.render("Press SPACE to start", True, (255, 255, 0))
-            screen.blit(start_text, start_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 150)))
+            start_text = blink_font.render("Press 1, 2 or 3 to start", True, (255, 255, 255))
+            screen.blit(start_text, start_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 100)))
         
         pg.display.update()
         
@@ -59,11 +57,16 @@ def show_start_screen():
                 pg.quit()
                 raise SystemExit
             if event.type == pg.KEYDOWN:
-                if event.key == pg.K_SPACE:
-                    return
+                if event.key == pg.K_1:
+                    return "easy"
+                if event.key == pg.K_2:
+                    return "normal"
+                if event.key == pg.K_3:
+                    return "hard"
 
 
 def show_game_over(score):
+    """Отображает экран смерти и делает паузу на 2 секунды."""
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
     overlay.fill((0, 0, 0, 180))
     screen.blit(overlay, (0, 0))
@@ -89,6 +92,7 @@ def show_game_over(score):
 
 
 def show_pause_screen():
+    """Отображает экран паузы поверх игры."""
     pause_font = pg.font.SysFont('arial', 80, bold=True)
     
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
@@ -103,6 +107,7 @@ def show_pause_screen():
 
 
 def shake_screen(intensity=10, duration=15):
+    """Создает эффект тряски экрана при смерти."""
     for _ in range(duration):
         dx = random.randint(-intensity, intensity)
         dy = random.randint(-intensity, intensity)

@@ -30,6 +30,7 @@ class Snake(GameObject):
         self.direction = RIGHT
         self.next_direction = None
         self.last = None
+        self.progress = 0.0
 
     def update_direction(self):
         if self.next_direction:
@@ -45,25 +46,41 @@ class Snake(GameObject):
             
             if i == 0:
                 img = self.head_img
-                img = pg.transform.rotate(img, self._get_angle(self.direction))
+                angle = self._get_angle(self.direction)
             elif i == len(self.positions) - 1 and self.length > 1:
                 img = self.tail_img
                 prev_pos = self.positions[i - 1]
                 dx = prev_pos[0] - pos[0]
                 dy = prev_pos[1] - pos[1]
                 tail_dir = (dx // GRID_SIZE, dy // GRID_SIZE)
-                img = pg.transform.rotate(img, self._get_angle(tail_dir))
+                angle = self._get_angle(tail_dir)
             else:
                 prev_pos = self.positions[i - 1]
                 dx = prev_pos[0] - pos[0]
                 dy = prev_pos[1] - pos[1]
-                if dx != 0:
-                    img = pg.transform.rotate(self.body_img, 0)
-                else:
-                    img = pg.transform.rotate(self.body_img, 90)
+                angle = 0 if dx != 0 else 90
 
+            img = pg.transform.rotate(img, angle)
             x, y = pos
-            rect = img.get_rect(center=(x + GRID_SIZE // 2, y + GRID_SIZE // 2))
+            
+            offset_x = 0
+            offset_y = 0
+            
+            if i == 0:
+                offset_x = self.direction[0] * GRID_SIZE * self.progress
+                offset_y = self.direction[1] * GRID_SIZE * self.progress
+            else:
+                target_pos = self.positions[i - 1]
+                start_pos = pos
+                
+                if abs(target_pos[0] - start_pos[0]) > GRID_SIZE or abs(target_pos[1] - start_pos[1]) > GRID_SIZE:
+                    offset_x = 0
+                    offset_y = 0
+                else:
+                    offset_x = (target_pos[0] - start_pos[0]) * self.progress
+                    offset_y = (target_pos[1] - start_pos[1]) * self.progress
+
+            rect = img.get_rect(center=(x + GRID_SIZE // 2 + offset_x, y + GRID_SIZE // 2 + offset_y))
             screen.blit(img, rect)
 
     def _get_angle(self, direction):

@@ -58,7 +58,9 @@ def main():
     screen.fill(BOARD_BACKGROUND_COLOR)
 
     while True:
-        clock.tick(current_speed)
+        dt = clock.tick(60) / 1000.0
+        step_time = 1.0 / current_speed
+        snake.progress += dt / step_time
         
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -83,39 +85,42 @@ def main():
             show_pause_screen()
             continue
             
+        if snake.progress >= 1.0:
+            snake.progress = 0.0
+            snake.update_direction()
+            snake.move()
+
+            head_pos = snake.get_head_position()
+
+            if head_pos == apple.position:
+                particles.emit(apple.position[0], apple.position[1], color=(255, 50, 50))
+                
+                snake.length += 1
+                apple.randomize_position(get_forbidden_positions(snake, stones))
+                score += 1
+                current_speed = min(current_speed + 1, max_speed)
+
+            elif head_pos in [stone.position for stone in stones] or head_pos in snake.positions[1:]:
+                shake_screen()
+                show_game_over(score)
+                
+                screen.fill(BOARD_BACKGROUND_COLOR)
+                snake.reset()
+                snake.move()
+                snake.move()
+                particles.particles.clear()
+                
+                stones = [Stone(snake.positions) for _ in range(num_stones)]
+                apple.randomize_position(get_forbidden_positions(snake, stones))
+                
+                if score > highscore:
+                    highscore = score
+                    save_highscore(highscore)
+                score = 0
+                current_speed = SPEED
+                is_paused = False
+
         screen.fill(BOARD_BACKGROUND_COLOR)
-        snake.update_direction()
-        snake.move()
-
-        head_pos = snake.get_head_position()
-
-        if head_pos == apple.position:
-            particles.emit(apple.position[0], apple.position[1], color=(255, 50, 50))
-            
-            snake.length += 1
-            apple.randomize_position(get_forbidden_positions(snake, stones))
-            score += 1
-            current_speed = min(current_speed + 1, max_speed)
-
-        elif head_pos in [stone.position for stone in stones] or head_pos in snake.positions[1:]:
-            shake_screen()
-            show_game_over(score)
-            
-            screen.fill(BOARD_BACKGROUND_COLOR)
-            snake.reset()
-            snake.move()
-            snake.move()
-            particles.particles.clear()
-            
-            stones = [Stone(snake.positions) for _ in range(num_stones)]
-            apple.randomize_position(get_forbidden_positions(snake, stones))
-            
-            if score > highscore:
-                highscore = score
-                save_highscore(highscore)
-            score = 0
-            current_speed = SPEED
-            is_paused = False
 
         for stone in stones:
             stone.draw()

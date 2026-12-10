@@ -97,6 +97,8 @@ def main():
                 particles.emit(apple.position[0], apple.position[1], color=(255, 50, 50))
                 
                 snake.length += 1
+                snake.pulse_timer = 5
+                
                 apple.randomize_position(get_forbidden_positions(snake, stones))
                 score += 1
                 current_speed = min(current_speed + 1, max_speed)

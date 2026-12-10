@@ -1,15 +1,16 @@
 import pygame as pg
 
 from constants import (
-    SPEED, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT, RIGHT,
+    SPEED, UP, DOWN, LEFT, RIGHT,
     TEXT_COLOR, FONT_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE,
-    DIFFICULTY_EASY, DIFFICULTY_NORMAL, DIFFICULTY_HARD
+    DIFFICULTY_EASY, DIFFICULTY_NORMAL, DIFFICULTY_HARD,
+    THEMES
 )
 from setup import screen, clock
 from snake import Snake
 from apple import Apple
 from stone import Stone
-from ui import show_start_screen, show_game_over, show_pause_screen, shake_screen
+from ui import show_start_screen, show_game_over, show_pause_screen, shake_screen, current_theme
 from utils import load_highscore, save_highscore
 from particles import ParticleSystem
 
@@ -55,7 +56,7 @@ def main():
     
     is_paused = False
     
-    screen.fill(BOARD_BACKGROUND_COLOR)
+    screen.fill(current_theme["bg"])
 
     while True:
         dt = clock.tick(60) / 1000.0
@@ -104,7 +105,7 @@ def main():
                 shake_screen()
                 show_game_over(score)
                 
-                screen.fill(BOARD_BACKGROUND_COLOR)
+                screen.fill(current_theme["bg"])
                 snake.reset()
                 snake.move()
                 snake.move()
@@ -120,7 +121,7 @@ def main():
                 current_speed = SPEED
                 is_paused = False
 
-        screen.fill(BOARD_BACKGROUND_COLOR)
+        screen.fill(current_theme["bg"])
 
         for stone in stones:
             stone.draw()
@@ -129,8 +130,8 @@ def main():
         snake.draw()
         particles.update_and_draw(screen)
 
-        score_text = font.render(f"Score: {score}", True, TEXT_COLOR)
-        highscore_text = font.render(f"Highscore: {highscore}", True, TEXT_COLOR)
+        score_text = font.render(f"Score: {score}", True, current_theme["text"])
+        highscore_text = font.render(f"Highscore: {highscore}", True, current_theme["text"])
         speed_text = font.render(f"Speed: {current_speed}", True, (255, 100, 100))
         
         screen.blit(score_text, (10, 10))

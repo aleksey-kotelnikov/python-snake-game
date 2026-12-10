@@ -35,7 +35,7 @@ HIGHSSCORE_FILE: str = "highscore.txt"
 # Настройки сложности (Количество камней, Максимальная скорость)
 DIFFICULTY_EASY = {"stones": 0, "max_speed": 25}
 DIFFICULTY_NORMAL = {"stones": 2, "max_speed": 35}
-DIFFICULTY_HARD = {"stones": 5, "max_speed": 50}
+DIFFICULTY_HARD = {"stones": 3, "max_speed": 50}
 
 THEMES = {
     "classic": {

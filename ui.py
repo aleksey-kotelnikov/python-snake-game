@@ -10,6 +10,13 @@ current_theme = THEMES["classic"]
 def show_start_screen():
     global current_theme
     
+    try:
+        pg.mixer.music.load('sounds/bg_music.ogg')
+        pg.mixer.music.set_volume(0.4)
+        pg.mixer.music.play(-1)
+    except FileNotFoundError:
+        pass
+
     title_font = pg.font.SysFont('arial', 100, bold=True)
     text_font = pg.font.SysFont('arial', 30)
     

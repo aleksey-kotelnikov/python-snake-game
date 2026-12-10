@@ -28,6 +28,28 @@ def get_forbidden_positions(snake, stones):
     return forbidden
 
 
+def create_stones(num_stones, snake_positions):
+    stones = []
+    occupied = list(snake_positions)
+    
+    for _ in range(num_stones):
+        while True:
+            new_stone = Stone(occupied)
+            sx, sy = new_stone.position
+            
+            sy_second = (sy + GRID_SIZE) % SCREEN_HEIGHT
+            second_part_pos = (sx, sy_second)
+            
+            if second_part_pos not in occupied:
+                second_part = Stone([second_part_pos])
+                stones.append(new_stone)
+                stones.append(second_part)
+                occupied.extend([new_stone.position, second_part_pos])
+                break
+                
+    return stones
+
+
 def main():
     difficulty = show_start_screen()
     
@@ -45,7 +67,7 @@ def main():
     snake.move()
     snake.move()
     
-    stones = [Stone(snake.positions) for _ in range(num_stones)]
+    stones = create_stones(num_stones, snake.positions)
     apple = Apple(get_forbidden_positions(snake, stones))
     particles = ParticleSystem()
     
@@ -127,7 +149,7 @@ def main():
                 snake.move()
                 particles.particles.clear()
                 
-                stones = [Stone(snake.positions) for _ in range(num_stones)]
+                stones = create_stones(num_stones, snake.positions)
                 apple.randomize_position(get_forbidden_positions(snake, stones))
                 
                 if score > highscore:

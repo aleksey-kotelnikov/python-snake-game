@@ -31,6 +31,7 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
         self.progress = 0.0
+        self.pulse_timer = 0
 
     def update_direction(self):
         if self.next_direction:
@@ -41,12 +42,19 @@ class Snake(GameObject):
         if self.last:
             self.draw_cell(self.last, BOARD_BACKGROUND_COLOR, draw_border=False)
 
+        if self.pulse_timer > 0:
+            self.pulse_timer -= 1
+
         for i, pos in enumerate(self.positions):
             img = self.body_img
             
             if i == 0:
                 img = self.head_img
                 angle = self._get_angle(self.direction)
+                
+                if self.pulse_timer > 0:
+                    img = pg.transform.scale(img, (int(GRID_SIZE * 1.15), int(GRID_SIZE * 1.15)))
+                    
             elif i == len(self.positions) - 1 and self.length > 1:
                 img = self.tail_img
                 prev_pos = self.positions[i - 1]

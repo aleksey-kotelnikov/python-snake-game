@@ -36,3 +36,24 @@ HIGHSSCORE_FILE: str = "highscore.txt"
 DIFFICULTY_EASY = {"stones": 0, "max_speed": 25}
 DIFFICULTY_NORMAL = {"stones": 2, "max_speed": 35}
 DIFFICULTY_HARD = {"stones": 5, "max_speed": 50}
+
+THEMES = {
+    "classic": {
+        "name": "Classic (Black)",
+        "bg": (0, 0, 0),
+        "grid": (20, 20, 20),
+        "text": (255, 255, 255)
+    },
+    "matrix": {
+        "name": "Matrix (Green)",
+        "bg": (0, 15, 0),
+        "grid": (0, 40, 0),
+        "text": (0, 255, 0)
+    },
+    "retro": {
+        "name": "Retro Blue",
+        "bg": (10, 10, 30),
+        "grid": (30, 30, 60),
+        "text": (200, 200, 255)
+    }
+}

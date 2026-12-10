@@ -56,6 +56,13 @@ def main():
     
     is_paused = False
     
+    try:
+        eat_sound = pg.mixer.Sound('sounds/eat.wav')
+        death_sound = pg.mixer.Sound('sounds/death.wav')
+    except FileNotFoundError:
+        eat_sound = None
+        death_sound = None
+    
     screen.fill(current_theme["bg"])
 
     while True:
@@ -96,6 +103,9 @@ def main():
             if head_pos == apple.position:
                 particles.emit(apple.position[0], apple.position[1], color=(255, 50, 50))
                 
+                if eat_sound:
+                    eat_sound.play()
+                
                 snake.length += 1
                 snake.pulse_timer = 5
                 
@@ -104,6 +114,10 @@ def main():
                 current_speed = min(current_speed + 1, max_speed)
 
             elif head_pos in [stone.position for stone in stones] or head_pos in snake.positions[1:]:
+                if death_sound:
+                    pg.mixer.music.pause()
+                    death_sound.play()
+                
                 shake_screen()
                 show_game_over(score)
                 
@@ -122,6 +136,9 @@ def main():
                 score = 0
                 current_speed = SPEED
                 is_paused = False
+                
+                if pg.mixer.music.get_busy():
+                    pg.mixer.music.unpause()
 
         screen.fill(current_theme["bg"])
 

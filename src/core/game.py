@@ -61,13 +61,13 @@ class Game:
         occupied = list(snake_positions)
         for _ in range(num_stones):
             while True:
-                new_stone = Stone(occupied)
+                new_stone = Stone(occupied, is_top=True)
                 sx, sy = new_stone.position
                 sy_second = (sy + GRID_SIZE) % SCREEN_HEIGHT
                 second_part_pos = (sx, sy_second)
                 
                 if second_part_pos not in occupied:
-                    second_part = Stone([second_part_pos])
+                    second_part = Stone([second_part_pos], is_top=False)
                     stones.append(new_stone)
                     stones.append(second_part)
                     occupied.extend([new_stone.position, second_part_pos])

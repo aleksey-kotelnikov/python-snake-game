@@ -1,4 +1,3 @@
-import math
 import pygame as pg
 from src.core.game_object import GameObject
 from src.config.constants import (
@@ -80,14 +79,6 @@ class Snake(GameObject):
                 else:
                     offset_x = (target_pos[0] - start_pos[0]) * self.progress
                     offset_y = (target_pos[1] - start_pos[1]) * self.progress
-
-            if i == len(self.positions) - 1 and self.length > 1:
-                time_sec = pg.time.get_ticks() / 300.0 
-                amplitude = 6 
-                if self.direction in [LEFT, RIGHT]:
-                    offset_y += math.sin(time_sec) * amplitude
-                else:
-                    offset_x += math.sin(time_sec) * amplitude
 
             rect = img.get_rect(center=(x + GRID_SIZE // 2 + offset_x, y + GRID_SIZE // 2 + offset_y))
             screen.blit(img, rect)

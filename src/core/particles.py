@@ -1,7 +1,6 @@
 import pygame as pg
 from random import uniform, randint
-from constants import GRID_SIZE
-
+from src.config.constants import GRID_SIZE
 
 class Particle:
     def __init__(self, x, y, color=(255, 0, 0)):
@@ -23,7 +22,6 @@ class Particle:
             rect = pg.Rect(self.x, self.y, self.size, self.size)
             pg.draw.rect(screen, self.color, rect)
 
-
 class ParticleSystem:
     def __init__(self):
         self.particles = []
@@ -31,7 +29,6 @@ class ParticleSystem:
     def emit(self, x, y, color=(255, 0, 0)):
         center_x = x + GRID_SIZE // 2
         center_y = y + GRID_SIZE // 2
-        
         for _ in range(15):
             self.particles.append(Particle(center_x, center_y, color))
 
@@ -39,6 +36,5 @@ class ParticleSystem:
         for particle in self.particles[:]:
             particle.update()
             particle.draw(screen)
-            
             if particle.lifetime <= 0:
                 self.particles.remove(particle)

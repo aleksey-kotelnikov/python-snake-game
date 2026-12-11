@@ -65,6 +65,7 @@ class Game:
                 sx, sy = new_stone.position
                 sy_second = (sy + GRID_SIZE) % SCREEN_HEIGHT
                 second_part_pos = (sx, sy_second)
+                
                 if second_part_pos not in occupied:
                     second_part = Stone([second_part_pos])
                     stones.append(new_stone)

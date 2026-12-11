@@ -6,28 +6,25 @@ from src.utils.setup import screen
 
 
 class Stone(GameObject):
-    def __init__(self, positions=None, is_top=True):
+    def __init__(self, positions=None, is_tall=False):
         super().__init__(body_color=STONE_COLOR)
-        self.is_top = is_top
+        self.is_tall = is_tall
         
         try:
             original_img = pg.image.load('assets/images/stone.png').convert_alpha()
-            if self.is_top:
+            if self.is_tall:
                 self.image = pg.transform.scale(original_img, (GRID_SIZE, GRID_SIZE * 2))
             else:
-                self.image = None
+                self.image = pg.transform.scale(original_img, (GRID_SIZE, GRID_SIZE))
         except FileNotFoundError:
-            self.image = pg.Surface((GRID_SIZE, GRID_SIZE * 2 if self.is_top else GRID_SIZE))
+            self.image = pg.Surface((GRID_SIZE, GRID_SIZE * 2 if self.is_tall else GRID_SIZE))
             self.image.fill(STONE_COLOR)
-            if not self.is_top:
-                self.image = None
 
         self.randomize_position(positions)
 
     def draw(self):
-        if self.is_top and self.image:
-            x, y = self.position
-            screen.blit(self.image, (x, y))
+        x, y = self.position
+        screen.blit(self.image, (x, y))
 
     def randomize_position(self, positions=None):
         if positions is None:

@@ -7,10 +7,9 @@ from src.utils.setup import screen, clock
 from src.core.snake import Snake
 from src.core.apple import Apple
 from src.core.stone import Stone
-from src.ui.ui import show_start_screen, show_game_over, show_pause_screen, shake_screen, current_theme
+from src.utils.ui import show_start_screen, show_game_over, show_pause_screen, shake_screen, current_theme
 from src.utils.utils import load_highscore, save_highscore
 from src.core.particles import ParticleSystem
-
 
 class Game:
     def __init__(self):

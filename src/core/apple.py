@@ -1,24 +1,18 @@
 from random import randint
 import pygame as pg
-
-from game_object import GameObject
-from constants import APPLE_COLOR, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT
-from setup import screen
-
+from src.core.game_object import GameObject
+from src.config.constants import APPLE_COLOR, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT
+from src.utils.setup import screen
 
 class Apple(GameObject):
-    
     def __init__(self, positions=None):
         super().__init__(body_color=APPLE_COLOR)
-        
         try:
-            self.image = pg.image.load('images/apple.png').convert_alpha()
-            new_size = GRID_SIZE + 25
-            self.image = pg.transform.scale(self.image, (new_size, new_size))
+            self.image = pg.image.load('assets/images/apple.png').convert_alpha()
+            self.image = pg.transform.scale(self.image, (int(GRID_SIZE * 1.5), int(GRID_SIZE * 1.5)))
         except FileNotFoundError:
             self.image = pg.Surface((GRID_SIZE, GRID_SIZE))
             self.image.fill(APPLE_COLOR)
-
         self.randomize_position(positions)
 
     def draw(self):
@@ -29,7 +23,6 @@ class Apple(GameObject):
     def randomize_position(self, positions=None):
         if positions is None:
             positions = [self.position]
-
         while True:
             x = randint(0, (SCREEN_WIDTH // GRID_SIZE) - 1) * GRID_SIZE
             y = randint(0, (SCREEN_HEIGHT // GRID_SIZE) - 1) * GRID_SIZE

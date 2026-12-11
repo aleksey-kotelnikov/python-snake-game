@@ -1,28 +1,23 @@
 import math
 import pygame as pg
-from game_object import GameObject
-from constants import (
-    SNAKE_COLOR, RIGHT, GRID_SIZE,
-    SCREEN_WIDTH, SCREEN_HEIGHT, BOARD_BACKGROUND_COLOR,
-    UP, DOWN, LEFT
+from src.core.game_object import GameObject
+from src.config.constants import (
+    SNAKE_COLOR, RIGHT, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT
 )
-from setup import screen
-
+from src.utils.setup import screen
 
 class Snake(GameObject):
     def __init__(self):
         super().__init__(body_color=SNAKE_COLOR)
-        
         try:
-            self.head_img = pg.transform.scale(pg.image.load('images/snake_head.png'), (GRID_SIZE, GRID_SIZE))
-            self.body_img = pg.transform.scale(pg.image.load('images/snake_body.png'), (GRID_SIZE, GRID_SIZE))
-            self.tail_img = pg.transform.scale(pg.image.load('images/snake_tail.png'), (GRID_SIZE, GRID_SIZE))
+            self.head_img = pg.transform.scale(pg.image.load('assets/images/snake_head.png'), (GRID_SIZE, GRID_SIZE))
+            self.body_img = pg.transform.scale(pg.image.load('assets/images/snake_body.png'), (GRID_SIZE, GRID_SIZE))
+            self.tail_img = pg.transform.scale(pg.image.load('assets/images/snake_tail.png'), (GRID_SIZE, GRID_SIZE))
         except FileNotFoundError:
             self.head_img = pg.Surface((GRID_SIZE, GRID_SIZE))
             self.head_img.fill(SNAKE_COLOR)
             self.body_img = self.head_img.copy()
             self.tail_img = self.head_img.copy()
-
         self.reset()
 
     def reset(self):
@@ -52,10 +47,8 @@ class Snake(GameObject):
             if i == 0:
                 img = self.head_img
                 angle = self._get_angle(self.direction)
-                
                 if self.pulse_timer > 0:
                     img = pg.transform.scale(img, (int(GRID_SIZE * 1.15), int(GRID_SIZE * 1.15)))
-                    
             elif i == len(self.positions) - 1 and self.length > 1:
                 img = self.tail_img
                 prev_pos = self.positions[i - 1]
@@ -81,7 +74,6 @@ class Snake(GameObject):
             else:
                 target_pos = self.positions[i - 1]
                 start_pos = pos
-                
                 if abs(target_pos[0] - start_pos[0]) > GRID_SIZE or abs(target_pos[1] - start_pos[1]) > GRID_SIZE:
                     offset_x = 0
                     offset_y = 0
@@ -92,7 +84,6 @@ class Snake(GameObject):
             if i == len(self.positions) - 1 and self.length > 1:
                 time_sec = pg.time.get_ticks() / 300.0 
                 amplitude = 6 
-                
                 if self.direction in [LEFT, RIGHT]:
                     offset_y += math.sin(time_sec) * amplitude
                 else:

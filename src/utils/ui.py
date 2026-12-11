@@ -5,6 +5,13 @@ from src.config.constants import SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE, THEMES
 
 current_theme = THEMES["classic"]
 
+def draw_background():
+    screen.fill(current_theme["bg"])
+    for x in range(0, SCREEN_WIDTH, GRID_SIZE):
+        pg.draw.line(screen, current_theme["grid"], (x, 0), (x, SCREEN_HEIGHT))
+    for y in range(0, SCREEN_HEIGHT, GRID_SIZE):
+        pg.draw.line(screen, current_theme["grid"], (0, y), (SCREEN_WIDTH, y))
+
 def show_start_screen():
     global current_theme
     

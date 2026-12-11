@@ -11,6 +11,7 @@ from src.utils.ui import show_start_screen, show_game_over, show_pause_screen, s
 from src.utils.utils import load_highscore, save_highscore
 from src.core.particles import ParticleSystem
 
+
 class Game:
     def __init__(self):
         self.difficulty = show_start_screen()
@@ -151,13 +152,26 @@ class Game:
             self.score += 1
             self.current_speed = min(self.current_speed + 1, self.max_speed)
             
-        elif head_pos in [stone.position for stone in self.stones] or head_pos in self.snake.positions[1:]:
-            if self.death_sound:
-                pg.mixer.music.pause()
-                self.death_sound.play()
-            shake_screen()
-            show_game_over(self.score)
-            self._restart()
+        else:
+            hit_stone = False
+            for stone in self.stones:
+                sx, sy = stone.position
+                if head_pos == (sx, sy):
+                    hit_stone = True
+                    break
+                if stone.is_tall:
+                    sy_second = (sy + GRID_SIZE) % SCREEN_HEIGHT
+                    if head_pos == (sx, sy_second):
+                        hit_stone = True
+                        break
+
+            if hit_stone or head_pos in self.snake.positions[1:]:
+                if self.death_sound:
+                    pg.mixer.music.pause()
+                    self.death_sound.play()
+                shake_screen()
+                show_game_over(self.score)
+                self._restart()
 
     def _draw(self):
         screen.fill(current_theme["bg"])

@@ -50,6 +50,11 @@ class Game:
         for stone in stones:
             sx, sy = stone.position
             forbidden.append((sx, sy))
+            
+            if stone.is_tall:
+                sy_second = (sy + GRID_SIZE) % SCREEN_HEIGHT
+                forbidden.append((sx, sy_second))
+                
             for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
                 nx = (sx + dx * GRID_SIZE) % SCREEN_WIDTH
                 ny = (sy + dy * GRID_SIZE) % SCREEN_HEIGHT
@@ -59,19 +64,20 @@ class Game:
     def _create_stones(self, num_stones, snake_positions):
         stones = []
         occupied = list(snake_positions)
+        
         for _ in range(num_stones):
             while True:
-                new_stone = Stone(occupied, is_top=True)
+                new_stone = Stone(occupied, is_tall=True)
                 sx, sy = new_stone.position
+                
                 sy_second = (sy + GRID_SIZE) % SCREEN_HEIGHT
                 second_part_pos = (sx, sy_second)
                 
                 if second_part_pos not in occupied:
-                    second_part = Stone([second_part_pos], is_top=False)
                     stones.append(new_stone)
-                    stones.append(second_part)
                     occupied.extend([new_stone.position, second_part_pos])
                     break
+                    
         return stones
 
     def _restart(self):

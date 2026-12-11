@@ -1,9 +1,7 @@
 import pygame as pg
 import random
-from setup import screen
-from constants import (
-    SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE, THEMES
-)
+from src.utils.setup import screen
+from src.config.constants import SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE, THEMES
 
 current_theme = THEMES["classic"]
 
@@ -11,7 +9,7 @@ def show_start_screen():
     global current_theme
     
     try:
-        pg.mixer.music.load('sounds/bg_music.ogg')
+        pg.mixer.music.load('assets/sounds/bg_music.ogg')
         pg.mixer.music.set_volume(0.4)
         pg.mixer.music.play(-1)
     except FileNotFoundError:
@@ -19,7 +17,6 @@ def show_start_screen():
 
     title_font = pg.font.SysFont('arial', 100, bold=True)
     text_font = pg.font.SysFont('arial', 30)
-    
     selected_theme_key = "classic"
     
     while True:
@@ -59,7 +56,6 @@ def show_start_screen():
                     keys = list(THEMES.keys())
                     current_idx = keys.index(selected_theme_key)
                     selected_theme_key = keys[(current_idx + 1) % len(keys)]
-                
                 if event.key == pg.K_1:
                     current_theme = THEMES[selected_theme_key]
                     return "easy"
@@ -69,7 +65,6 @@ def show_start_screen():
                 if event.key == pg.K_3:
                     current_theme = THEMES[selected_theme_key]
                     return "hard"
-
 
 def show_game_over(score):
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
@@ -95,29 +90,22 @@ def show_game_over(score):
     pg.display.update()
     pg.time.wait(2000)
 
-
 def show_pause_screen():
     pause_font = pg.font.SysFont('arial', 80, bold=True)
-    
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
     overlay.fill((0, 0, 0, 150))
     screen.blit(overlay, (0, 0))
-    
     text = pause_font.render("PAUSED", True, current_theme["text"])
     text_rect = text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
     screen.blit(text, text_rect)
-    
     pg.display.update()
-
 
 def shake_screen(intensity=10, duration=15):
     for _ in range(duration):
         dx = random.randint(-intensity, intensity)
         dy = random.randint(-intensity, intensity)
-        
         snapshot = screen.copy()
         screen.fill((0, 0, 0))
         screen.blit(snapshot, (dx, dy))
-        
         pg.display.update()
         pg.time.wait(20)

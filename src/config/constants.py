@@ -1,8 +1,8 @@
 """Константы игры «Змейка»: размеры, цвета, направления, скорость."""
 
 # Размеры экрана и сетки
-SCREEN_WIDTH: int = 1000
-SCREEN_HEIGHT: int = 800
+SCREEN_WIDTH: int = 1400
+SCREEN_HEIGHT: int = 700
 GRID_SIZE: int = 50
 GRID_WIDTH: int = SCREEN_WIDTH // GRID_SIZE
 GRID_HEIGHT: int = SCREEN_HEIGHT // GRID_SIZE

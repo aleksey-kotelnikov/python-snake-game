@@ -1,18 +1,33 @@
+"""Модуль пользовательского интерфейса.
+
+Содержит функции для отрисовки меню, экранов паузы, смерти, 
+а также эффектов (тряска экрана).
+"""
+
 import pygame as pg
 import random
 from src.utils.setup import screen
 from src.config.constants import SCREEN_WIDTH, SCREEN_HEIGHT, GRID_SIZE, THEMES
 
 current_theme = THEMES["classic"]
+"""dict: Текущая выбранная тема оформления."""
 
 def draw_background():
+    """Отрисовывает фон и сетку в соответствии с текущей темой."""
     screen.fill(current_theme["bg"])
     for x in range(0, SCREEN_WIDTH, GRID_SIZE):
         pg.draw.line(screen, current_theme["grid"], (x, 0), (x, SCREEN_HEIGHT))
     for y in range(0, SCREEN_HEIGHT, GRID_SIZE):
         pg.draw.line(screen, current_theme["grid"], (0, y), (SCREEN_WIDTH, y))
 
-def show_start_screen():
+def show_start_screen() -> str:
+    """Отображает главное меню и ожидает выбора игрока.
+
+    Позволяет выбрать сложность (1, 2, 3) и переключить тему (T).
+
+    Returns:
+        str: Строка с выбранным уровнем сложности ("easy", "normal", "hard").
+    """
     global current_theme
     
     try:
@@ -73,13 +88,18 @@ def show_start_screen():
                     current_theme = THEMES[selected_theme_key]
                     return "hard"
 
-def show_game_over(score):
+def show_game_over(score: int) -> None:
+    """Отображает экран поражения (Game Over).
+
+    Args:
+        score (int): Итоговый счет игрока.
+    """
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
     overlay.fill((0, 0, 0, 180))
     screen.blit(overlay, (0, 0))
 
     game_over_font = pg.font.Font(None, 100)
-    text_str = "GAME OVER"
+    text_str = "💀 GAME OVER 💀"
     
     shadow_surf = game_over_font.render(text_str, True, (0, 0, 0))
     shadow_rect = shadow_surf.get_rect(center=(SCREEN_WIDTH // 2 + 5, SCREEN_HEIGHT // 2 - 40 + 5))
@@ -97,7 +117,8 @@ def show_game_over(score):
     pg.display.update()
     pg.time.wait(2000)
 
-def show_pause_screen():
+def show_pause_screen() -> None:
+    """Отображает экран паузы."""
     pause_font = pg.font.SysFont('arial', 80, bold=True)
     overlay = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pg.SRCALPHA)
     overlay.fill((0, 0, 0, 150))
@@ -107,7 +128,13 @@ def show_pause_screen():
     screen.blit(text, text_rect)
     pg.display.update()
 
-def shake_screen(intensity=10, duration=15):
+def shake_screen(intensity: int = 10, duration: int = 15) -> None:
+    """Создает эффект тряски экрана.
+
+    Args:
+        intensity (int, optional): Сила смещения в пикселях. По умолчанию 10.
+        duration (int, optional): Количество кадров тряски. По умолчанию 15.
+    """
     for _ in range(duration):
         dx = random.randint(-intensity, intensity)
         dy = random.randint(-intensity, intensity)

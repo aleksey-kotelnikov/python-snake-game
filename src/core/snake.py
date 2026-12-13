@@ -1,12 +1,28 @@
+"""Модуль класса Snake (змейка).
+
+Управляет логикой движения, роста и отрисовки змейки.
+"""
+
 import pygame as pg
 from src.core.game_object import GameObject
 from src.config.constants import (
-    SNAKE_COLOR, RIGHT, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT, BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT
+    SNAKE_COLOR, RIGHT, GRID_SIZE, SCREEN_WIDTH, SCREEN_HEIGHT, 
+    BOARD_BACKGROUND_COLOR, UP, DOWN, LEFT
 )
 from src.utils.setup import screen
 
 class Snake(GameObject):
+    """Класс змейки.
+
+    Attributes:
+        positions (list): Список координат всех сегментов змейки.
+        length (int): Текущая длина змейки.
+        direction (tuple): Текущее направление движения.
+        progress (float): Прогресс движения (для плавной анимации).
+    """
+
     def __init__(self):
+        """Инициализирует змейку и загружает спрайты."""
         super().__init__(body_color=SNAKE_COLOR)
         try:
             self.head_img = pg.transform.scale(pg.image.load('assets/images/snake_head.png'), (GRID_SIZE, GRID_SIZE))
@@ -19,7 +35,8 @@ class Snake(GameObject):
             self.tail_img = self.head_img.copy()
         self.reset()
 
-    def reset(self):
+    def reset(self) -> None:
+        """Сбрасывает змейку в начальное состояние."""
         self.positions = [self.position]
         self.length = 3
         self.direction = RIGHT
@@ -28,12 +45,14 @@ class Snake(GameObject):
         self.progress = 0.0
         self.pulse_timer = 0
 
-    def update_direction(self):
+    def update_direction(self) -> None:
+        """Обновляет текущее направление на основе отложенного."""
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
 
-    def draw(self):
+    def draw(self) -> None:
+        """Отрисовывает змейку с плавным смещением и поворотами."""
         if self.last:
             self.draw_cell(self.last, BOARD_BACKGROUND_COLOR, draw_border=False)
 
@@ -83,17 +102,31 @@ class Snake(GameObject):
             rect = img.get_rect(center=(x + GRID_SIZE // 2 + offset_x, y + GRID_SIZE // 2 + offset_y))
             screen.blit(img, rect)
 
-    def _get_angle(self, direction):
+    def _get_angle(self, direction: tuple) -> int:
+        """Возвращает угол поворота для картинки.
+
+        Args:
+            direction (tuple): Вектор направления (dx, dy).
+
+        Returns:
+            int: Угол в градусах.
+        """
         if direction == RIGHT: return 0
         if direction == LEFT: return 180
         if direction == UP: return 90
         if direction == DOWN: return 270
         return 0
 
-    def get_head_position(self):
+    def get_head_position(self) -> tuple:
+        """Возвращает координаты головы змейки.
+
+        Returns:
+            tuple: Координаты (x, y).
+        """
         return self.positions[0]
 
-    def move(self):
+    def move(self) -> None:
+        """Перемещает змейку на одну клетку вперед."""
         head_x, head_y = self.positions[0]
         delta_x, delta_y = self.direction
         

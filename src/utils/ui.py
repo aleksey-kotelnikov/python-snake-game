@@ -99,7 +99,7 @@ def show_game_over(score: int) -> None:
     screen.blit(overlay, (0, 0))
 
     game_over_font = pg.font.Font(None, 100)
-    text_str = "💀 GAME OVER 💀"
+    text_str = "GAME OVER"
     
     shadow_surf = game_over_font.render(text_str, True, (0, 0, 0))
     shadow_rect = shadow_surf.get_rect(center=(SCREEN_WIDTH // 2 + 5, SCREEN_HEIGHT // 2 - 40 + 5))

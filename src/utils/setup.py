@@ -13,5 +13,12 @@ screen = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
 """Surface: Главный экран игры."""
 
 pg.display.set_caption('Snake Game')
+
+try:
+    icon = pg.image.load('assets/images/icon.png')
+    pg.display.set_icon(icon)
+except FileNotFoundError:
+    pass
+
 clock = pg.time.Clock()
 """Clock: Объект для контроля FPS."""
